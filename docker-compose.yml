@@ -1,0 +1,30 @@
+services:
+
+  gitlab-mcp:
+    image: zereight050/gitlab-mcp:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3002:3002"
+    environment:
+      HOST: 0.0.0.0
+      GITLAB_PERSONAL_ACCESS_TOKEN: ${GITLAB_PERSONAL_ACCESS_TOKEN}
+      GITLAB_API_URL: ${GITLAB_API_URL}
+      GITLAB_PROJECT_ID: ${GITLAB_PROJECT_ID}
+      GITLAB_ALLOWED_PROJECT_IDS: ${GITLAB_ALLOWED_PROJECT_IDS}
+      GITLAB_READ_ONLY_MODE: ${GITLAB_READ_ONLY_MODE:-false}
+      USE_GITLAB_WIKI: ${USE_GITLAB_WIKI:-false}
+      USE_MILESTONE: ${USE_MILESTONE:-false}
+      USE_PIPELINE: ${USE_PIPELINE:-false}
+      STREAMABLE_HTTP: ${STREAMABLE_HTTP:-false}
+      SSE: ${SSE:-true}
+
+  yt-mcp:
+    image: marleena/yt-mcp:latest
+    restart: unless-stopped
+    ports:
+      - "${MCP_HTTP_PORT:-3001}:${MCP_HTTP_PORT:-3001}"
+    environment:
+      schemas_path: ${SCHEMAS_PATH:-/app/schemas}
+      MCP_HTTP_PORT: ${MCP_HTTP_PORT:-3001}
+
+

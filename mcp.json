@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "YT": {
+      "url": "http://localhost:3001",
+      "headers": {
+        "Authorization": "<TOKEN>",
+        "X-Cloud-Org-ID": "<ID org>"
+      }
+    },
+    "EDT": {
+      "url": "http://localhost:8765/mcp"
+    },
+    "GITLAB": {
+      "url": "http://0.0.0.0:3002/sse"
+    }
+  }
+}
