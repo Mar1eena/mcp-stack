@@ -11,7 +11,7 @@
       "url": "http://localhost:8765/mcp"
     },
     "GITLAB": {
-      "url": "http://0.0.0.0:3002/sse"
+      "url": "http://127.0.0.1:3002/sse"
     }
   }
 }
